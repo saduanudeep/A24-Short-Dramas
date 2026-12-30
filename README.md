@@ -24,14 +24,14 @@ Scenes 2–4 use cinematic `motion_comic` stills with Ken Burns motion, dialogue
 | `720p` (default) | ~$0.070 / sec | **~$1.47–$1.68** (~₹125–₹145) | ~$3.36 |
 | `1080p` | ~$0.104 / sec | **~$2.18–$2.50** (~₹185–₹215) | ~$4.99 |
 
-> **Zero free API tier:** `gemini-omni-1.2-flash` requires a **paid billing tier / prepaid credits** on Google AI Studio. Until billing is enabled on your `GEMINI_API_KEY`, the renderer **automatically falls back to `motion_comic`** so your daily 7:00 PM IST workflow never crashes!
+> **Active default:** Free **`motion_comic`** mode is currently enabled so your daily **7:00 PM IST** run never calls paid APIs or hits billing errors. When you're ready to switch to moving AI video later, simply enable billing on Google AI Studio and set the GitHub variable `VIDEO_PROVIDER=gemini_omni` — no code changes needed!
 
-## Enable Moving AI Video (2 Minutes)
+## Enable Moving AI Video Later (2 Minutes)
 
 1. Open **Google AI Studio** → **API keys** → enable **Pay-as-you-go / Billing** on the project that owns your `GEMINI_API_KEY`.
 2. Add the remaining actor portraits in [`characters/`](characters/README.md) (`aarav_janitor.jpg`, `rohan.jpg`, `meera.jpg` — `aarav_ceo.jpg` is already included!).
-3. That's it! Optional GitHub **Repository Variables** (**Settings → Secrets and variables → Actions → Variables**):
-   - `VIDEO_PROVIDER`: `gemini_omni` *(default)* or `motion_comic` *(force free mode anytime)*
+3. Add GitHub **Repository Variables** (**Settings → Secrets and variables → Actions → Variables**):
+   - `VIDEO_PROVIDER`: `gemini_omni` *(currently defaults to `motion_comic` = free)*
    - `VIDEO_RESOLUTION`: `720p` *(default)*, `360p` *(cheaper drafts)*, or `1080p`
    - `VIDEO_HYBRID_MODE`: `true` *(default, 3 clips/ep)* or `false` *(all 6 clips/ep)*
 

@@ -54,7 +54,7 @@ def reset_provider_state() -> None:
 
 
 def get_active_provider(series_cfg: dict[str, Any]) -> str:
-    return os.environ.get("VIDEO_PROVIDER", series_cfg.get("video_provider", "gemini_omni")).strip().lower()
+    return os.environ.get("VIDEO_PROVIDER", series_cfg.get("video_provider", "motion_comic")).strip().lower()
 
 
 def get_video_settings(series_cfg: dict[str, Any]) -> dict[str, Any]:

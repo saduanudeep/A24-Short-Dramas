@@ -4,7 +4,7 @@
   "season": 1,
   "language": "en",
   "schedule_label": "7 PM IST",
-  "video_provider": "gemini_omni",
+  "video_provider": "motion_comic",
   "supported_providers": [
     "gemini_omni",
     "motion_comic",
