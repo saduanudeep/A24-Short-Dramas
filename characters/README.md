@@ -7,9 +7,9 @@ These portrait images keep your main cast's **face, age, hair, and wardrobe cons
 | Character | File | Role in *The Silent Founder* | Status |
 | --- | --- | --- | --- |
 | Aarav (Founder / CEO) | `aarav_ceo.jpg` | Sharp charcoal-black suit, calm poised South Asian man (50s) | Added |
-| Aarav (Undercover Janitor) | `aarav_janitor.jpg` | Same man in a faded grey lobby janitor uniform | Add portrait |
-| Rohan (Arrogant VP) | `rohan.jpg` | Sleek navy suit, smug smile, South Asian man (30s) | Add portrait |
-| Meera (Kind Analyst) | `meera.jpg` | Simple dark blazer, warm expression, South Asian woman (20s) | Add portrait |
+| Aarav (Undercover Janitor) | `aarav_janitor.jpg` | Same exact man in a faded grey lobby janitor uniform | Added |
+| Rohan (Arrogant VP) | `rohan.jpg` | Sleek midnight-blue suit, smug smile, South Asian man (30s) | Added |
+| Meera (Kind Analyst) | `meera.jpg` | Simple dark navy blazer, warm expression, South Asian woman (20s) | Added |
 
 ## How Gemini Omni uses these files
 
