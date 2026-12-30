@@ -4,14 +4,24 @@
   "season": 1,
   "language": "en",
   "schedule_label": "7 PM IST",
-  "video_provider": "motion_comic",
+  "video_provider": "gemini_omni",
   "supported_providers": [
+    "gemini_omni",
     "motion_comic",
     "veo",
     "kling",
     "replicate",
     "runway"
   ],
+  "video_settings": {
+    "model": "gemini-omni-1.2-flash",
+    "resolution": "720p",
+    "aspect_ratio": "9:16",
+    "clip_duration_seconds": 8,
+    "hybrid_mode": true,
+    "animated_scene_indices": [0, 4, 5],
+    "use_native_audio": false
+  },
   "cast": {
     "narrator": {
       "display_name": "NARRATOR",
@@ -25,21 +35,28 @@
       "edge_voice": "en-US-EricNeural",
       "rate": "+0%",
       "pitch": "-6Hz",
-      "subtitle_color": "#38BDF8"
+      "subtitle_color": "#38BDF8",
+      "reference_image": "characters/aarav_ceo.jpg",
+      "reference_variants": {
+        "ceo": "characters/aarav_ceo.jpg",
+        "janitor": "characters/aarav_janitor.jpg"
+      }
     },
     "rohan": {
       "display_name": "ROHAN",
       "edge_voice": "en-US-ChristopherNeural",
       "rate": "+8%",
       "pitch": "+2Hz",
-      "subtitle_color": "#FF5A5F"
+      "subtitle_color": "#FF5A5F",
+      "reference_image": "characters/rohan.jpg"
     },
     "meera": {
       "display_name": "MEERA",
       "edge_voice": "en-US-AriaNeural",
       "rate": "+2%",
       "pitch": "+0Hz",
-      "subtitle_color": "#4ADE80"
+      "subtitle_color": "#4ADE80",
+      "reference_image": "characters/meera.jpg"
     },
     "assistant": {
       "display_name": "ASSISTANT",

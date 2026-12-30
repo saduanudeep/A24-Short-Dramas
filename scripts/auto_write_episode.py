@@ -75,10 +75,10 @@ Rules:
 - Total spoken words across ALL dialogue lines: **105 to 125 words** (~45–55 seconds!).
 - Allowed `character` values: "narrator", "aarav", "rohan", "meera", "assistant".
 - EXACTLY 6 scenes:
-  - Scene 1: 2-second cold-open recap/hook right off last episode's cliffhanger
-  - Scene 2–4: Escalating conflict, arrogant mistake, emotional stakes
-  - Scene 5 (`is_twist: true`): Jaw-dropping karma / secret reveal moment!
-  - Scene 6: Chilling cliffhanger setting up Episode {ep_num + 1}!
+  - Scene 1 (`animate: true`): 2-second cold-open recap/hook right off last episode's cliffhanger
+  - Scene 2–4 (`animate: false`): Escalating conflict, arrogant mistake, emotional stakes
+  - Scene 5 (`is_twist: true`, `animate: true`): Jaw-dropping karma / secret reveal moment!
+  - Scene 6 (`animate: true`): Chilling cliffhanger setting up Episode {ep_num + 1}!
 
 Return ONLY valid JSON:
 {{
@@ -97,7 +97,9 @@ Return ONLY valid JSON:
       "mood": "lobby",
       "zoom": "in",
       "is_twist": false,
-      "video_prompt": "Detailed cinematic 9:16 video generation prompt for Veo/Kling/Runway later (no text).",
+      "animate": true,
+      "characters": ["aarav_ceo", "rohan"],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot for Gemini Omni 1.2 Flash: describe camera movement, facial expressions, lighting, wardrobe, and physics. No text or subtitles.",
       "dialogue": [
         {{"character": "narrator", "text": "Short gripping line."}}
       ]
@@ -106,6 +108,7 @@ Return ONLY valid JSON:
 }}
 
 Allowed `mood`: "lobby" | "tension" | "warm" | "reveal" | "cliffhanger".
+Allowed `characters` keys (max 2 characters per scene): "aarav_ceo" | "aarav_janitor" | "rohan" | "meera" | "assistant".
 """
 
 
@@ -136,16 +139,20 @@ def main() -> int:
     ep_dir = Path(args.episodes_root) / ep_id
     assets = ep_dir / "assets"
     assets.mkdir(parents=True, exist_ok=True)
+    (ep_dir / "clips").mkdir(parents=True, exist_ok=True)
 
     out_scenes = []
     for i, sc in enumerate(scenes):
         rel_img = f"assets/scene_{i+1}.jpg"
         generate_drama_backdrop(assets / f"scene_{i+1}.jpg", mood=sc.get("mood", "lobby"), seed=ep_num * 100 + i)
+        chars = [str(c).strip().lower() for c in sc.get("characters", []) if str(c).strip()]
         out_scenes.append(
             {
                 "image": rel_img,
                 "zoom": sc.get("zoom", "in" if i % 2 == 0 else "out"),
                 "is_twist": bool(sc.get("is_twist", i == 4)),
+                "animate": bool(sc.get("animate", i in {0, 4, 5})),
+                "characters": chars,
                 "video_prompt": sc.get("video_prompt", ""),
                 "dialogue": sc.get("dialogue", []),
             }

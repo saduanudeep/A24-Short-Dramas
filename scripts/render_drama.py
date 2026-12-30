@@ -32,7 +32,15 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drama_audio import generate_drama_music_bed, generate_drama_sfx_track
-from video_providers import generate_scene_video_if_configured, get_active_provider
+from video_providers import (
+    find_manual_clip,
+    generate_scene_video_if_configured,
+    get_active_provider,
+    get_video_settings,
+    reset_provider_state,
+    resolve_character_refs,
+    should_animate_scene,
+)
 
 FONT_CANDIDATES = {
     "black": [
@@ -212,7 +220,7 @@ def build_scene_overlay(
         d.text(((w - (ct[2] - ct[0])) // 2, ny + nh + 52), cta, font=f_cta, fill=gold)
 
     # Tiny AI storytelling disclosure footer (transparent & clean)
-    disc = "Original AI-illustrated fiction • A24 Dramas"
+    disc = "Original AI-generated fiction • A24 Dramas" if scene.get("_used_ai_video") else "Original AI-illustrated fiction • A24 Dramas"
     f_ds = load_font("medium", 20)
     db = d.textbbox((0, 0), disc, font=f_ds)
     d.text(((w - (db[2] - db[0])) // 2, 1625), disc, font=f_ds, fill=(203, 213, 225, 145))
@@ -408,10 +416,14 @@ def main() -> int:
     args = parser.parse_args()
 
     ep_dir = Path(args.episode_dir).resolve()
+    config_path = Path(args.config).resolve()
+    repo_root = config_path.parent.parent
     episode = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
-    series_cfg = json.loads(Path(args.config).resolve().read_text(encoding="utf-8"))
+    series_cfg = json.loads(config_path.read_text(encoding="utf-8"))
     cast = series_cfg["cast"]
     provider = get_active_provider(series_cfg)
+    video_settings = get_video_settings(series_cfg)
+    reset_provider_state()
 
     w = series_cfg["video"]["width"]
     h = series_cfg["video"]["height"]
@@ -426,8 +438,12 @@ def main() -> int:
     build_dir.mkdir(parents=True, exist_ok=True)
 
     scenes = episode["scenes"]
+    mode_lbl = "hybrid" if video_settings.get("hybrid_mode", True) else "full"
     print(f"[A24 Dramas] Rendering: {episode['title']}")
-    print(f"  Scenes: {len(scenes)} | Provider: {provider} | {w}x{h} @ {fps}fps")
+    print(
+        f"  Scenes: {len(scenes)} | Provider: {provider} ({mode_lbl}, {video_settings['resolution']}) "
+        f"| {w}x{h} @ {fps}fps"
+    )
 
     scene_clips: list[Path] = []
     scene_wavs: list[Path] = []
@@ -436,6 +452,7 @@ def main() -> int:
     cursor = 0.0
     line_counter = 0
     twist_time: float | None = None
+    ai_video_count = 0
 
     for idx, sc in enumerate(scenes):
         print(f"  [{idx + 1}/{len(scenes)}] Acting lines & rendering scene...")
@@ -497,15 +514,30 @@ def main() -> int:
         ])
 
         img_path = ep_dir / sc["image"]
-        ai_vid = generate_scene_video_if_configured(
-            provider,
-            sc.get("video_prompt", sc.get("visual_description", "")),
-            img_path if img_path.exists() else None,
-            build_dir / f"ai_{idx:02d}.mp4",
-            duration=scene_dur,
-        )
+        ai_vid = find_manual_clip(ep_dir, idx)
+        if ai_vid:
+            print(f"      [manual clip] Using {ai_vid.relative_to(ep_dir)}")
+        elif should_animate_scene(sc, idx, series_cfg):
+            char_refs = resolve_character_refs(sc, series_cfg, repo_root)
+            ai_vid = generate_scene_video_if_configured(
+                provider,
+                sc.get("video_prompt", sc.get("visual_description", "")),
+                img_path if img_path.exists() else None,
+                build_dir / f"ai_{idx:02d}.mp4",
+                duration=scene_dur,
+                char_refs=char_refs,
+                video_settings=video_settings,
+            )
+        else:
+            print("      [hybrid] Still scene (motion_comic) to keep API cost low.")
+
+        sc_render_meta = dict(sc)
+        if ai_vid and ai_vid.exists():
+            ai_video_count += 1
+            sc_render_meta["_used_ai_video"] = True
+
         ov_png = build_dir / f"ov_{idx:02d}.png"
-        build_scene_overlay(ov_png, sc, episode, series_cfg, idx, len(scenes))
+        build_scene_overlay(ov_png, sc_render_meta, episode, series_cfg, idx, len(scenes))
 
         clip_mp4 = build_dir / f"clip_{idx:02d}.mp4"
         render_scene_clip(
@@ -615,7 +647,12 @@ def main() -> int:
         shutil.rmtree(build_dir)
 
     size_mb = out_mp4.stat().st_size / (1024 * 1024)
-    print(f"\nDONE!\n  Video:     {out_mp4} ({size_mb:.2f} MB, {total_dur:.2f}s)\n  Thumbnail: {out_dir / 'thumbnail.png'}")
+    print(
+        f"\nDONE!\n"
+        f"  Video:     {out_mp4} ({size_mb:.2f} MB, {total_dur:.2f}s)\n"
+        f"  Visuals:   {ai_video_count} moving AI clip(s), {len(scenes) - ai_video_count} motion_comic scene(s)\n"
+        f"  Thumbnail: {out_dir / 'thumbnail.png'}"
+    )
     return 0
 
 

@@ -27,7 +27,9 @@
       "image": "assets/scene_1.jpg",
       "zoom": "in",
       "is_twist": false,
-      "video_prompt": "Slow push-in inside a moody glass corporate lobby as an angry executive points down at spilled coffee while a calm janitor holds a mop silently.",
+      "animate": true,
+      "characters": ["rohan", "aarav_janitor"],
+      "video_prompt": "Slow dramatic push-in inside a rain-streaked glass corporate lobby. An arrogant South Asian executive in a sleek navy suit points angrily at spilled coffee on the marble floor while a calm 50s janitor in a faded grey uniform holds a mop silently.",
       "dialogue": [
         { "character": "narrator", "text": "He fired the janitor over one cup of coffee. He didn't know he just fired the owner." }
       ]
@@ -36,7 +38,9 @@
       "image": "assets/scene_2.jpg",
       "zoom": "out",
       "is_twist": false,
-      "video_prompt": "Smirking VP tosses an employee badge to the floor while coworkers laugh in the blurred background, moody blue and amber lighting.",
+      "animate": false,
+      "characters": ["rohan", "aarav_janitor"],
+      "video_prompt": "Smirking VP in a navy suit tosses an employee badge to the floor while coworkers watch in the blurred background, moody blue and amber office lighting.",
       "dialogue": [
         { "character": "rohan", "text": "Clean this mess and get out! You're fired. Security, throw him off my floor!" }
       ]
@@ -45,7 +49,9 @@
       "image": "assets/scene_3.jpg",
       "zoom": "in",
       "is_twist": false,
-      "video_prompt": "Warm golden light falls on a kind young woman analyst kneeling beside the humble janitor to hand him white napkins.",
+      "animate": false,
+      "characters": ["meera", "aarav_janitor"],
+      "video_prompt": "Warm golden light falls on a kind young South Asian woman analyst in a dark blazer kneeling beside the humble janitor to hand him white napkins.",
       "dialogue": [
         { "character": "meera", "text": "Wait, ignore him, sir. Let me help you. Nobody deserves to be treated like that." }
       ]
@@ -54,7 +60,9 @@
       "image": "assets/scene_4.jpg",
       "zoom": "in",
       "is_twist": false,
-      "video_prompt": "Inside a shadowed concrete stairwell, the janitor removes his worn glasses and speaks firmly into a black smartphone.",
+      "animate": false,
+      "characters": ["aarav_janitor"],
+      "video_prompt": "Inside a shadowed concrete stairwell at night, the calm janitor removes his worn glasses and speaks quietly and firmly into a black smartphone.",
       "dialogue": [
         { "character": "narrator", "text": "That night, alone in the stairwell, Aarav made one phone call." },
         { "character": "aarav", "text": "Cancel the merger. Call an emergency board meeting. Nine A M sharp." }
@@ -64,7 +72,9 @@
       "image": "assets/scene_5.jpg",
       "zoom": "in",
       "is_twist": true,
-      "video_prompt": "Sunrise glass boardroom reveal; executive chair turns around to reveal the former janitor in a sharp charcoal-black suit staring at a stunned VP.",
+      "animate": true,
+      "characters": ["aarav_ceo", "rohan"],
+      "video_prompt": "Sunrise glass penthouse boardroom reveal. A leather executive chair slowly rotates to reveal the calm 50s South Asian founder in a sharp charcoal-black suit staring straight at a stunned VP in a navy suit frozen in the doorway. Shallow depth of field, cinematic lens flare.",
       "dialogue": [
         { "character": "narrator", "text": "Next morning, Rohan froze at the boardroom door. The CEO chair turned around." }
       ]
@@ -73,7 +83,9 @@
       "image": "assets/scene_6.jpg",
       "zoom": "in",
       "is_twist": false,
-      "video_prompt": "Tight dramatic close-up of the calm billionaire founder half-lit in gold and blue shadow with a coffee cup on the table.",
+      "animate": true,
+      "characters": ["aarav_ceo"],
+      "video_prompt": "Tight dramatic slow dolly-in close-up of the calm billionaire founder in a sharp charcoal-black suit, half-lit in warm gold sunrise and cool blue shadow, eyes locked on camera beside a white coffee cup on the dark glass table.",
       "dialogue": [
         { "character": "aarav", "text": "Good morning, Rohan. Sit down. You forgot to clear my coffee." }
       ]
