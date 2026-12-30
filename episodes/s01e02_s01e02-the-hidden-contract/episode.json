@@ -1,0 +1,153 @@
+{
+  "id": "s01e02_s01e02-the-hidden-contract",
+  "episode_number": 2,
+  "title": "He Thought He Fired a Janitor... Until the Boardroom File Opened (Part 2)",
+  "description": "Rohan tries to lie his way out of firing the undercover billionaire founder, but Aarav drops proof of a dirty deal. Watch Part 3 tomorrow at 7 PM IST! #Shorts #ShortDrama #KarmaStory #PlotTwist #TheSilentFounder #BillionaireUndercover #CorporateDrama #RevengeStory",
+  "tags": [
+    "Shorts",
+    "ShortDrama",
+    "TheSilentFounder",
+    "KarmaStory",
+    "UndercoverBoss",
+    "BillionaireUndercover",
+    "CorporateDrama",
+    "PlotTwist",
+    "CEOReveal",
+    "RevengeStory"
+  ],
+  "hook_banner": "HE SLID THE FILE",
+  "thumbnail_scene": 4,
+  "thumbnail_badge": "PART 2 • TWIST",
+  "thumbnail_headline": "CAUGHT IN\nTHE BOARDROOM",
+  "thumbnail_subhead": "THE JANITOR OWNS EVERYTHING",
+  "next_episode_banner": "PART 3 TOMORROW • 7 PM IST",
+  "comment_cta": "COMMENT 'PART 3' TO UNLOCK THE NEXT TWIST!",
+  "scenes": [
+    {
+      "image": "assets/scene_1.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "rohan"
+      ],
+      "video_prompt": "Cinematic vertical 9:16 macro close-up. Aarav sits tall in an executive leather chair wearing an immaculate charcoal suit, staring calmly forward with steely eyes. Opposite him, Rohan in a navy suit stands rigid, color draining from his face, cold boardroom morning light reflecting on polished glass.",
+      "dialogue": [
+        {
+          "character": "narrator",
+          "text": "The man you fired yesterday just sat in the owner's chair."
+        },
+        {
+          "character": "rohan",
+          "text": "Sir... this must be a joke."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_2.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "aarav_ceo",
+        "rohan"
+      ],
+      "video_prompt": "Eye-level medium two-shot across a massive dark marble boardroom table. Aarav places his folded hands calmly on the table. Rohan shifts uncomfortably, sweat glistening on his temples, frantically gesturing with open palms trying to defend himself.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Thirty days, Rohan. I cleaned your floors to see who earned this company."
+        },
+        {
+          "character": "rohan",
+          "text": "That girl Meera tripped me! She made a scene in your lobby."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_3.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "aarav_ceo",
+        "meera"
+      ],
+      "video_prompt": "Medium profile shot showing junior analyst Meera standing near the glass doorway holding a tablet, wide shocked eyes as she realizes the janitor is Aarav Mehta. Aarav turns toward her with a gentle, reassuring smile under soft warm architectural lighting.",
+      "dialogue": [
+        {
+          "character": "meera",
+          "text": "Mr. Mehta... you're the founder?"
+        },
+        {
+          "character": "aarav",
+          "text": "Thank you for the clean towel yesterday, Meera. You keep your job."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_4.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "aarav_ceo",
+        "rohan"
+      ],
+      "video_prompt": "Dramatic low-angle shot. Rohan leans aggressively over the mahogany conference table, attempting to regain his authority, his teeth clenched in desperate defiance, contrasting Aarav's unblinking, calm posture in the foreground.",
+      "dialogue": [
+        {
+          "character": "rohan",
+          "text": "Forget the janitor nonsense. My two hundred million dollar merger saves Apex!"
+        },
+        {
+          "character": "aarav",
+          "text": "It saves your offshore bank account, Rohan."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_5.jpg",
+      "zoom": "in",
+      "is_twist": true,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "rohan"
+      ],
+      "video_prompt": "Fast tracking push-in shot. Aarav's hand firmly slides a thick red confidential dossier across the polished table, coming to a dead stop against Rohan's chest. High-contrast cinematic rim light highlights the bold stamped words: PRIVATE MERGER PAYOFF.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Page forty. You secretly sold our core patents to Vantage Corp for twenty million cash."
+        },
+        {
+          "character": "rohan",
+          "text": "How did you find this? That file was locked!"
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_6.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "rohan"
+      ],
+      "video_prompt": "Dramatic slow-motion pull-out shot. Two uniformed security guards step behind Rohan as Aarav calmly stands up buttoning his suit jacket. Rohan suddenly stops panicking and flashes an ominous, chilling grin toward Aarav under flickering hallway lights.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Janitors empty every shredder bin, Rohan. Security is escorting you out."
+        },
+        {
+          "character": "narrator",
+          "text": "Rohan smiled coldly... because the real buyer was already inside."
+        }
+      ]
+    }
+  ]
+}
