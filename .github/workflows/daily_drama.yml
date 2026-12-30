@@ -1,0 +1,98 @@
+name: Daily 7 PM IST Short Drama
+
+on:
+  schedule:
+    # 13:30 UTC = 07:00 PM IST (UTC+5:30) every single day
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+    inputs:
+      privacy:
+        description: "YouTube privacy status"
+        required: false
+        default: "private"
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-drama-pipeline
+  cancel-in-progress: false
+
+jobs:
+  write_render_upload:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      VIDEO_PROVIDER: ${{ vars.VIDEO_PROVIDER || 'motion_comic' }}
+      VEO_API_KEY: ${{ secrets.VEO_API_KEY }}
+      KLING_API_KEY: ${{ secrets.KLING_API_KEY }}
+      REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+      RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      YOUTUBE_PRIVACY: ${{ inputs.privacy || vars.YOUTUBE_PRIVACY || 'private' }}
+
+    steps:
+      - name: Check if GEMINI_API_KEY is configured
+        id: check
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "GEMINI_API_KEY secret is not set yet. Skipping automatic 7 PM IST drama run."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and fonts
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-roboto fonts-lato
+
+      - name: Install Python dependencies
+        if: steps.check.outputs.ready == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Write next serialized episode from story_bible.json
+        if: steps.check.outputs.ready == 'true'
+        id: write_ep
+        run: python3 -u scripts/auto_write_episode.py --github-output "$GITHUB_OUTPUT"
+
+      - name: Render multi-voice Short Drama MP4 + thumbnail
+        if: steps.check.outputs.ready == 'true'
+        run: python3 -u scripts/render_drama.py "${{ steps.write_ep.outputs.episode_dir }}"
+
+      - name: Commit new episode and updated story_bible.json
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          EP_DIR="${{ steps.write_ep.outputs.episode_dir }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$EP_DIR" story_bible.json
+          git commit -m "Add daily drama episode: $(basename "$EP_DIR")"
+          git push origin main
+
+      - name: Upload to YouTube Studio (if YouTube secrets are set)
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          if [ -z "$YOUTUBE_CLIENT_ID" ] || [ -z "$YOUTUBE_CLIENT_SECRET" ] || [ -z "$YOUTUBE_REFRESH_TOKEN" ]; then
+            echo "YouTube secrets not configured yet — episode saved to GitHub."
+            exit 0
+          fi
+          python3 scripts/upload_youtube.py "${{ steps.write_ep.outputs.episode_dir }}" --privacy "$YOUTUBE_PRIVACY"

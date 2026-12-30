@@ -1,0 +1,82 @@
+{
+  "id": "s01e01_the-silent-founder",
+  "episode_number": 1,
+  "title": "He Fired the Janitor Over Coffee... Not Knowing He Owns the Company (Part 1)",
+  "description": "Arrogant VP Rohan thought firing a quiet lobby janitor over spilled coffee was easy. He had no idea he just fired the majority owner of Apex Tech.\n\nPart 2 drops tomorrow at 7:00 PM IST — subscribe so you don't miss Rohan's face inside the boardroom!\n\nComment 'PART 2' if you want to see the contract Aarav puts on the table.\n\n#Shorts #ShortDrama #KarmaStory #SecretBillionaire #PlotTwist #TheSilentFounder #MiniDrama #StoryTime #A24Dramas",
+  "tags": [
+    "karma short drama",
+    "secret billionaire janitor",
+    "fired the owner twist",
+    "ai short drama",
+    "the silent founder",
+    "corporate karma story",
+    "youtube shorts drama",
+    "plot twist shorts",
+    "part 1 drama",
+    "a24 dramas"
+  ],
+  "hook_banner": "HE FIRED THE WRONG MAN",
+  "thumbnail_scene": 4,
+  "thumbnail_badge": "PART 1 • KARMA DRAMA",
+  "thumbnail_headline": "FIRED THE\nOWNER?!",
+  "thumbnail_subhead": "WAIT FOR THE TWIST",
+  "next_episode_banner": "PART 2 TOMORROW • 7 PM IST",
+  "comment_cta": "COMMENT 'PART 2' TO SEE ROHAN'S REACTION!",
+  "scenes": [
+    {
+      "image": "assets/scene_1.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "video_prompt": "Slow push-in inside a moody glass corporate lobby as an angry executive points down at spilled coffee while a calm janitor holds a mop silently.",
+      "dialogue": [
+        { "character": "narrator", "text": "He fired the janitor over one cup of coffee. He didn't know he just fired the owner." }
+      ]
+    },
+    {
+      "image": "assets/scene_2.jpg",
+      "zoom": "out",
+      "is_twist": false,
+      "video_prompt": "Smirking VP tosses an employee badge to the floor while coworkers laugh in the blurred background, moody blue and amber lighting.",
+      "dialogue": [
+        { "character": "rohan", "text": "Clean this mess and get out! You're fired. Security, throw him off my floor!" }
+      ]
+    },
+    {
+      "image": "assets/scene_3.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "video_prompt": "Warm golden light falls on a kind young woman analyst kneeling beside the humble janitor to hand him white napkins.",
+      "dialogue": [
+        { "character": "meera", "text": "Wait, ignore him, sir. Let me help you. Nobody deserves to be treated like that." }
+      ]
+    },
+    {
+      "image": "assets/scene_4.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "video_prompt": "Inside a shadowed concrete stairwell, the janitor removes his worn glasses and speaks firmly into a black smartphone.",
+      "dialogue": [
+        { "character": "narrator", "text": "That night, alone in the stairwell, Aarav made one phone call." },
+        { "character": "aarav", "text": "Cancel the merger. Call an emergency board meeting. Nine A M sharp." }
+      ]
+    },
+    {
+      "image": "assets/scene_5.jpg",
+      "zoom": "in",
+      "is_twist": true,
+      "video_prompt": "Sunrise glass boardroom reveal; executive chair turns around to reveal the former janitor in a sharp charcoal-black suit staring at a stunned VP.",
+      "dialogue": [
+        { "character": "narrator", "text": "Next morning, Rohan froze at the boardroom door. The CEO chair turned around." }
+      ]
+    },
+    {
+      "image": "assets/scene_6.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "video_prompt": "Tight dramatic close-up of the calm billionaire founder half-lit in gold and blue shadow with a coffee cup on the table.",
+      "dialogue": [
+        { "character": "aarav", "text": "Good morning, Rohan. Sit down. You forgot to clear my coffee." }
+      ]
+    }
+  ]
+}

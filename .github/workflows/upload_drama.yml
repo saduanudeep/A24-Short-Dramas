@@ -1,0 +1,69 @@
+name: Upload New Short Drama
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "episodes/*/output/short.mp4"
+  workflow_dispatch:
+    inputs:
+      episode_dir:
+        description: "Episode folder (e.g. episodes/s01e01_the-silent-founder)"
+        required: true
+        type: string
+      privacy:
+        description: "YouTube privacy status"
+        required: false
+        default: "private"
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'private' }}
+    steps:
+      - id: chk
+        run: |
+          if [ -z "$YOUTUBE_CLIENT_ID" ] || [ -z "$YOUTUBE_CLIENT_SECRET" ] || [ -z "$YOUTUBE_REFRESH_TOKEN" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "YouTube secrets not added yet — skipping upload."
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.ok == 'true'
+        with:
+          fetch-depth: 2
+      - id: det
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "eps=${{ inputs.episode_dir }}" >> "$GITHUB_OUTPUT"
+            echo "priv=${{ inputs.privacy }}" >> "$GITHUB_OUTPUT"
+          else
+            ADDED=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'episodes/*/output/short.mp4' | sed 's|/output/short.mp4$||' || true)
+            echo "eps<<EOF" >> "$GITHUB_OUTPUT"
+            echo "$ADDED" >> "$GITHUB_OUTPUT"
+            echo "EOF" >> "$GITHUB_OUTPUT"
+            echo "priv=$YOUTUBE_PRIVACY" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.chk.outputs.ok == 'true' && steps.det.outputs.eps != ''
+        with:
+          python-version: "3.12"
+      - if: steps.chk.outputs.ok == 'true' && steps.det.outputs.eps != ''
+        run: pip install google-api-python-client google-auth-oauthlib google-auth-httplib2
+      - if: steps.chk.outputs.ok == 'true' && steps.det.outputs.eps != ''
+        run: |
+          while IFS= read -r ep; do
+            [ -z "$ep" ] && continue
+            python3 scripts/upload_youtube.py "$ep" --privacy "${{ steps.det.outputs.priv }}"
+          done <<< "${{ steps.det.outputs.eps }}"

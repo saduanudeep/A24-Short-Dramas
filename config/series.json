@@ -1,0 +1,71 @@
+{
+  "brand_name": "A24 DRAMAS",
+  "series_title": "THE SILENT FOUNDER",
+  "season": 1,
+  "language": "en",
+  "schedule_label": "7 PM IST",
+  "video_provider": "motion_comic",
+  "supported_providers": [
+    "motion_comic",
+    "veo",
+    "kling",
+    "replicate",
+    "runway"
+  ],
+  "cast": {
+    "narrator": {
+      "display_name": "NARRATOR",
+      "edge_voice": "en-US-GuyNeural",
+      "rate": "+4%",
+      "pitch": "-4Hz",
+      "subtitle_color": "#FFD60A"
+    },
+    "aarav": {
+      "display_name": "AARAV",
+      "edge_voice": "en-US-EricNeural",
+      "rate": "+0%",
+      "pitch": "-6Hz",
+      "subtitle_color": "#38BDF8"
+    },
+    "rohan": {
+      "display_name": "ROHAN",
+      "edge_voice": "en-US-ChristopherNeural",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "subtitle_color": "#FF5A5F"
+    },
+    "meera": {
+      "display_name": "MEERA",
+      "edge_voice": "en-US-AriaNeural",
+      "rate": "+2%",
+      "pitch": "+0Hz",
+      "subtitle_color": "#4ADE80"
+    },
+    "assistant": {
+      "display_name": "ASSISTANT",
+      "edge_voice": "en-US-JennyNeural",
+      "rate": "+6%",
+      "pitch": "+0Hz",
+      "subtitle_color": "#E2E8F0"
+    }
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "transition_duration": 0.30
+  },
+  "audio": {
+    "enable_music": true,
+    "music_volume": 0.16,
+    "enable_sfx": true,
+    "sfx_volume": 0.45
+  },
+  "theme": {
+    "bg": "#060911",
+    "accent": "#F5B841",
+    "danger": "#EF4444",
+    "secondary": "#38BDF8",
+    "text": "#FFFFFF"
+  }
+}

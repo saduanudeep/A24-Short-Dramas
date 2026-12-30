@@ -1,0 +1,29 @@
+{
+  "series_title": "The Silent Founder",
+  "season": 1,
+  "genre": "Karma / Secret-Identity Corporate Thriller Micro-Drama",
+  "premise": "Aarav Mehta, the billionaire majority owner of Apex Tech (62% stake), secretly works undercover as a quiet lobby janitor in a faded grey uniform for 30 days to discover who in his company actually has integrity before handing over the CEO role.",
+  "tone": "Cinematic, punchy, emotional, high-suspense Netflix/Webtoon pacing in pure simple English.",
+  "characters": {
+    "Aarav": "50s-looking quiet poised South Asian man, calm eyes, faded grey janitor uniform undercover; sharp charcoal-black suit when revealed as founder. Kind, sharp, never shouts.",
+    "Rohan": "30s arrogant newly promoted VP of Apex Tech, sleek navy suit, smug smile, obsessed with status, cruel to junior staff, secretly pushing a shady $200M merger.",
+    "Meera": "20s warm, sharp junior analyst in a simple dark blazer, only person who stands up for Aarav. Doesn't know his real identity yet.",
+    "Vikram": "Aarav's loyal board chairman / legal counsel (appears in upcoming episodes as tension escalates)."
+  },
+  "episodes_completed": [
+    {
+      "episode": 1,
+      "id": "s01e01_the-silent-founder",
+      "title": "He Fired the Janitor Over Coffee... Not Knowing He Owns the Company",
+      "summary": "VP Rohan humiliates and fires janitor Aarav over spilled coffee in the glass lobby. Kind analyst Meera helps Aarav. Alone in the stairwell, Aarav makes one call to cancel the merger and call a 9 AM board meeting. Next morning, the CEO chair turns around to reveal Aarav in a black suit staring straight at a frozen Rohan.",
+      "cliffhanger": "Rohan realizes the janitor he fired is the founder — Part 2 picks up inside the silent boardroom with the shady merger file on the table."
+    }
+  ],
+  "next_episode_number": 2,
+  "upcoming_arc_ideas": [
+    "Ep 2: Rohan tries to blame Meera for the coffee incident and lies about the merger — until Aarav slides the hidden contract across the table.",
+    "Ep 3: The board reveals Rohan sold client data to a rival firm — and tries to blackmail Meera to keep quiet.",
+    "Ep 4: Aarav tests Meera with an impossible offer: sign a fake report for a promotion, or lose her job.",
+    "Ep 5: Season Finale — Aarav strips Rohan's power publicly and offers Meera a life-changing seat at the table, ending with a teaser that Rohan's father is the rival CEO."
+  ]
+}
