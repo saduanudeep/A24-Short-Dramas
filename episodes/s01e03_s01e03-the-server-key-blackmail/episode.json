@@ -1,0 +1,126 @@
+{
+  "id": "s01e03_s01e03-the-server-key-blackmail",
+  "episode_number": 3,
+  "title": "Fired VP Blackmails Junior Analyst... Until the Founder Steps In (Part 3)",
+  "description": "Fired VP Rohan tries to blackmail junior analyst Meera with stolen server keys, but founder Aarav steps in with a devastating counter-move. Watch Part 4 tomorrow at 7 PM IST! #Shorts #ShortDrama #KarmaStory #PlotTwist #TheSilentFounder #ApexTech #CorporateDrama #ViralShorts",
+  "tags": [
+    "Shorts",
+    "ShortDrama",
+    "KarmaStory",
+    "PlotTwist",
+    "TheSilentFounder",
+    "ApexTech",
+    "CorporateDrama",
+    "ViralShorts"
+  ],
+  "hook_banner": "SERVER KEYS STOLEN",
+  "thumbnail_scene": 4,
+  "thumbnail_badge": "PART 3 • TWIST",
+  "thumbnail_headline": "BLACKMAIL\nEXPOSED",
+  "thumbnail_subhead": "THE FOUNDER SEES ALL",
+  "next_episode_banner": "PART 4 TOMORROW • 7 PM IST",
+  "comment_cta": "COMMENT 'PART 4' TO UNLOCK THE NEXT TWIST!",
+  "scenes": [
+    {
+      "image": "assets/scene_1.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": true,
+      "characters": [
+        "rohan",
+        "meera"
+      ],
+      "video_prompt": "Cinematic 9:16 shot of dismissed VP Rohan in a sleek navy suit leaning aggressively over Meera's desk in a modern tech office, holding a flash drive. Cool blue cinematic lighting, sharp focus on nervous expression.",
+      "dialogue": [
+        {
+          "character": "rohan",
+          "text": "You think the founder saved you? Hand over your clearance codes right now, or I ensure you never work in tech again."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_2.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "meera",
+        "rohan"
+      ],
+      "video_prompt": "Vertical 9:16 close-up of Meera standing firm in her dark blazer, jaw set with determination, staring down Rohan's threats inside the glass-walled office corridor.",
+      "dialogue": [
+        {
+          "character": "meera",
+          "text": "I will not help you steal from this company."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_3.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "rohan"
+      ],
+      "video_prompt": "Cinematic vertical 9:16 shot of Rohan laughing arrogantly, waving a flash drive near the server room doors, dramatic shadows cast across his face.",
+      "dialogue": [
+        {
+          "character": "rohan",
+          "text": "Your loyalty means nothing when the rival firm already owns our main server keys!"
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_4.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "aarav_ceo",
+        "rohan"
+      ],
+      "video_prompt": "Vertical 9:16 tracking shot of Aarav in a sharp charcoal-black suit stepping smoothly out of the elevator, calm and unbothered, blocking Rohan's exit path.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Those server keys were locked down ten minutes ago, Rohan."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_5.jpg",
+      "zoom": "in",
+      "is_twist": true,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "rohan"
+      ],
+      "video_prompt": "Dramatic 9:16 extreme close-up of Rohan's face draining of all color, eyes wide in absolute terror as Aarav holds up his own phone showing a complete system lockdown.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Did you really think a former janitor didn't check the basement servers first?"
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_6.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "meera"
+      ],
+      "video_prompt": "Vertical 9:16 cinematic medium shot of Aarav turning calmly to Meera with a subtle approving smile, while security escorts a handcuffed Rohan away in the background.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Now, Meera... let's see how far your true loyalty really goes."
+        }
+      ]
+    }
+  ]
+}
