@@ -358,6 +358,35 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 # Clip rendering (supports paid AI video clips OR free motion-comic)
 # ---------------------------------------------------------------------------
 
+def _probe_duration(path: Path) -> float:
+    try:
+        res = subprocess.run(
+            [
+                "ffprobe", "-v", "error",
+                "-show_entries", "format=duration",
+                "-of", "default=nw=1:nk=1", str(path),
+            ],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False,
+        )
+        return float(res.stdout.strip()) if res.stdout.strip() else 0.0
+    except Exception:
+        return 0.0
+
+
+def _extract_thumbnail_frame(video_path: Path, out_jpg: Path, frac: float = 0.70) -> bool:
+    dur = _probe_duration(video_path)
+    ts = max(0.0, min(max(0.0, dur - 0.15), dur * frac)) if dur > 0 else 0.5
+    res = subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-ss", f"{ts:.3f}", "-i", str(video_path),
+            "-frames:v", "1", "-q:v", "2", str(out_jpg),
+        ],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False,
+    )
+    return res.returncode == 0 and out_jpg.is_file() and out_jpg.stat().st_size > 5000
+
+
 def render_scene_clip(
     image_path: Path,
     ai_video_path: Path | None,
@@ -371,14 +400,28 @@ def render_scene_clip(
     dramatic_punch: bool = False,
 ) -> None:
     if ai_video_path and ai_video_path.exists():
-        vf = (
-            f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
-            f"fps={fps},format=rgba[bg];[1:v]format=rgba[ov];"
-            f"[bg][ov]overlay=0:0:shortest=0:format=auto,format=yuv420p[v]"
-        )
+        src_dur = _probe_duration(ai_video_path)
+        use_slowmo = src_dur > 0.5 and src_dur < duration and (duration / src_dur) <= 2.4
+        if use_slowmo:
+            stretch = duration / src_dur
+            print(f"      [pacing] Smooth cinematic slow-mo ({src_dur:.1f}s -> {duration:.1f}s, {stretch:.2f}x)")
+            vf = (
+                f"[0:v]setpts={stretch:.4f}*PTS,"
+                f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
+                f"fps={fps},format=rgba[bg];[1:v]format=rgba[ov];"
+                f"[bg][ov]overlay=0:0:shortest=0:format=auto,format=yuv420p[v]"
+            )
+            in_args = ["-i", str(ai_video_path)]
+        else:
+            vf = (
+                f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
+                f"fps={fps},format=rgba[bg];[1:v]format=rgba[ov];"
+                f"[bg][ov]overlay=0:0:shortest=0:format=auto,format=yuv420p[v]"
+            )
+            in_args = ["-stream_loop", "-1", "-i", str(ai_video_path)]
         run_ffmpeg([
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-            "-stream_loop", "-1", "-i", str(ai_video_path), "-i", str(overlay_png),
+            *in_args, "-i", str(overlay_png),
             "-filter_complex", vf, "-map", "[v]", "-t", f"{duration:.3f}",
             "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-an", str(out_mp4),
         ])
@@ -633,7 +676,14 @@ def main() -> int:
     ])
 
     th_idx = int(episode.get("thumbnail_scene", 0))
-    build_thumbnail(ep_dir / scenes[th_idx]["image"], out_dir / "thumbnail.png", episode, series_cfg)
+    th_bg = ep_dir / scenes[th_idx]["image"]
+    th_clip = find_manual_clip(ep_dir, th_idx)
+    if th_clip:
+        extracted = build_dir / "thumb_bg.jpg"
+        if _extract_thumbnail_frame(th_clip, extracted, frac=0.70):
+            print(f"  [thumbnail] Extracted photorealistic frame from {th_clip.name}")
+            th_bg = extracted
+    build_thumbnail(th_bg, out_dir / "thumbnail.png", episode, series_cfg)
 
     meta_txt = (
         f"TITLE:\n{episode['title']}\n\n"
