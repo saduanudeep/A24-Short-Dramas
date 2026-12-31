@@ -1,0 +1,124 @@
+{
+  "id": "s01e04_s01e04-the-founders-impossible-test",
+  "episode_number": 4,
+  "title": "He Offered Her the CEO Job... But Only If She Lied (Part 4)",
+  "description": "Aarav tests Meera's ultimate loyalty by offering her a shortcut to power through a false report. Will she take the bribe or stand firm? Watch Part 5 tomorrow at 7 PM IST #Shorts #ShortDrama #KarmaStory #PlotTwist #TheSilentFounder #ApexTech #CorporateDrama #ViralShorts",
+  "tags": [
+    "Shorts",
+    "ShortDrama",
+    "KarmaStory",
+    "PlotTwist",
+    "TheSilentFounder",
+    "ApexTech",
+    "CorporateDrama",
+    "ViralShorts"
+  ],
+  "hook_banner": "THE LOYALTY TEST",
+  "thumbnail_scene": 4,
+  "thumbnail_badge": "PART 4 • TWIST",
+  "thumbnail_headline": "FAKE\nREPORT",
+  "thumbnail_subhead": "SIGN OR BE FIRED",
+  "next_episode_banner": "PART 5 TOMORROW • 7 PM IST",
+  "comment_cta": "COMMENT 'PART 5' TO UNLOCK THE NEXT TWIST!",
+  "scenes": [
+    {
+      "image": "assets/scene_1.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "meera"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Aarav in a sharp black suit holding a sleek golden folder, staring calmly at Meera in her dark blazer under dramatic office lights. Cinematic depth of field, 4k.",
+      "dialogue": [
+        {
+          "character": "narrator",
+          "text": "The founder gives her one final test."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_2.jpg",
+      "zoom": "out",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "aarav_ceo",
+        "meera"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Aarav slides a false report across the polished mahogany desk toward a hesitant Meera. Close-up on her trembling fingers.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Sign this false report right now, Meera. The CEO seat is yours."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_3.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "meera"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Meera looks down at the paper, then looks up with steady, brave eyes, pushing the pen away.",
+      "dialogue": [
+        {
+          "character": "meera",
+          "text": "I will not lie. Not for any title in this world."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_4.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "aarav_ceo"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Aarav smiles warmly with a quiet nod of deep respect, closing the folder slowly.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Integrity cannot be bought."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_5.jpg",
+      "zoom": "in",
+      "is_twist": true,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "meera"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Aarav stands up tall and turns the screen toward Meera, showing a secret live feed of Rohan's father smiling.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "You passed. Now we destroy Rohan's father."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_6.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": true,
+      "characters": [
+        "meera"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Meera gasps as the office lights flicker and a security alert flashes red on the monitor. Dramatic tension, 4k.",
+      "dialogue": [
+        {
+          "character": "narrator",
+          "text": "The final trap is set."
+        }
+      ]
+    }
+  ]
+}
