@@ -1,0 +1,135 @@
+{
+  "id": "s01e05_s01e05-the-final-reckoning",
+  "episode_number": 5,
+  "title": "He Thought He Won... Until the Founder Called His Father (Part 5)",
+  "description": "Aarav exposes Rohan's father as the true mastermind behind the corporate sabotage, offering Meera a permanent seat at the table. Watch Part 6 tomorrow at 7 PM IST #Shorts #ShortDrama #KarmaStory #PlotTwist #TheSilentFounder #CorporateDrama #Boss #Revenge",
+  "tags": [
+    "Shorts",
+    "ShortDrama",
+    "KarmaStory",
+    "PlotTwist",
+    "TheSilentFounder",
+    "CorporateDrama",
+    "Boss",
+    "Revenge"
+  ],
+  "hook_banner": "THE FATHER REVEALED",
+  "thumbnail_scene": 4,
+  "thumbnail_badge": "PART 5 • TWIST",
+  "thumbnail_headline": "SECRET\nEXPOSED",
+  "thumbnail_subhead": "THE REAL MASTERMIND",
+  "next_episode_banner": "PART 6 TOMORROW • 7 PM IST",
+  "comment_cta": "COMMENT 'PART 6' TO UNLOCK THE NEXT TWIST!",
+  "scenes": [
+    {
+      "image": "assets/scene_1.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "rohan"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Aarav in a sharp charcoal-black suit standing calmly in the boardroom, staring down an arrogant Rohan in a navy suit. Moody professional lighting, dramatic tension. No text or subtitles.",
+      "dialogue": [
+        {
+          "character": "narrator",
+          "text": "The test is over. Now comes the fire."
+        },
+        {
+          "character": "rohan",
+          "text": "You can't touch me! My family owns half this city!"
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_2.jpg",
+      "zoom": "out",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "aarav_ceo",
+        "meera"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Aarav calmly sliding a pristine leather folder across the polished mahogany table toward Meera. Meera watches with wide, respectful eyes. Soft cool lighting. No text or subtitles.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Meera, you protected our people when it cost you everything."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_3.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "meera",
+        "aarav_ceo"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Meera opening the leather folder to reveal a signed CEO contract. She gasps softly, a tear of relief in her eye. Warm cinematic lighting. No text or subtitles.",
+      "dialogue": [
+        {
+          "character": "meera",
+          "text": "I only did what was right, Mr. Mehta."
+        },
+        {
+          "character": "aarav",
+          "text": "Then take your rightful seat at the head table."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_4.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": false,
+      "characters": [
+        "rohan",
+        "aarav_ceo"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Rohan sweating nervously as security guards step up beside him, gripping his shoulders. Harsh lighting. No text or subtitles.",
+      "dialogue": [
+        {
+          "character": "rohan",
+          "text": "This isn't over! My father will destroy Apex Tech!"
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_5.jpg",
+      "zoom": "in",
+      "is_twist": true,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "rohan"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: Aarav smiling calmly, picking up his phone to dial a direct speaker call. Close-up on Aarav's knowing, piercing eyes. Dramatic lighting. No text or subtitles.",
+      "dialogue": [
+        {
+          "character": "aarav",
+          "text": "Tell your father I am waiting for him in the lobby."
+        }
+      ]
+    },
+    {
+      "image": "assets/scene_6.jpg",
+      "zoom": "in",
+      "is_twist": false,
+      "animate": true,
+      "characters": [
+        "aarav_ceo",
+        "assistant"
+      ],
+      "video_prompt": "Photorealistic live-action 9:16 cinema shot: The private elevator doors sliding open slowly at the end of the long hallway, revealing a wealthy older man stepping out. Dark moody lighting. No text or subtitles.",
+      "dialogue": [
+        {
+          "character": "narrator",
+          "text": "The janitor found the truth. Now the real war begins."
+        }
+      ]
+    }
+  ]
+}
